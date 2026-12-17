@@ -1,0 +1,28 @@
+# Compilado de Maven
+target/
+*.class
+
+# Editor e IDE
+.idea/
+.vscode/
+*.iml
+.settings/
+.classpath
+.project
+
+# Logs
+*.log
+
+# Secretos y configuración local
+.env
+application-local.properties
+application-secret.properties
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Angular, para cuando montemos el front
+node_modules/
+dist/
+.angular/

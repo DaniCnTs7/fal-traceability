@@ -1,0 +1,142 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-create-part
+      author: daniel
+      changes:
+        - createTable:
+            tableName: part
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: serial_number
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: part_type
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: work_order_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_part_work_order
+                    references: work_order(id)
+              - column:
+                  name: installed_at_station
+                  type: varchar(30)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: installed_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+  - changeSet:
+      id: 002-create-non-conformity
+      author: daniel
+      changes:
+        - createTable:
+            tableName: non_conformity
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: work_order_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_non_conformity_work_order
+                    references: work_order(id)
+              - column:
+                  name: station
+                  type: varchar(30)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: varchar(1000)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: severity
+                  type: varchar(30)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: varchar(30)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: reported_by
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: reported_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: resolved_by
+                  type: varchar(100)
+              - column:
+                  name: resolved_at
+                  type: timestamp with time zone
+  - changeSet:
+      id: 002-create-traceability-event
+      author: daniel
+      changes:
+        - createTable:
+            tableName: traceability_event
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: work_order_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_event_work_order
+                    references: work_order(id)
+              - column:
+                  name: event_type
+                  type: varchar(40)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: station
+                  type: varchar(30)
+              - column:
+                  name: username
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: details
+                  type: varchar(1000)
+              - column:
+                  name: occurred_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false

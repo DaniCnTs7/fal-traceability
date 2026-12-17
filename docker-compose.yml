@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: fal
+      POSTGRES_USER: fal
+      POSTGRES_PASSWORD: fal1223
+    ports:
+      - "5433:5432"
+    volumes:
+      - fal-pgdata:/var/lib/postgresql
+
+volumes:
+  fal-pgdata:
