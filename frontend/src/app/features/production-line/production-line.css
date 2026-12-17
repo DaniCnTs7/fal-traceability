@@ -1,0 +1,149 @@
+.page {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.line {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 6px dashed #9db2ce;
+}
+
+.station {
+  flex: 1;
+  background: #f4f7fb;
+  border-radius: 10px;
+  padding: 0.75rem;
+  min-height: 240px;
+}
+
+.station h2 {
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-align: center;
+  color: #00205b;
+}
+
+.arrow {
+  align-self: center;
+  font-size: 1.4rem;
+  color: #00205b;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.card {
+  background: white;
+  border: 1px solid #d7e0ee;
+  border-left: 5px solid #00205b;
+  border-radius: 8px;
+  padding: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.card:hover {
+  box-shadow: 0 2px 8px rgba(0, 32, 91, 0.15);
+}
+
+.card.blocked {
+  border-left-color: #b00020;
+  background: #fdecea;
+}
+
+.card.done {
+  border-left-color: #0f5132;
+  background: #eaf5ef;
+}
+
+.status {
+  font-size: 0.75rem;
+  color: #555;
+}
+
+.empty {
+  text-align: center;
+  color: #999;
+  font-size: 0.85rem;
+}
+
+.error {
+  color: #b00020;
+}
+
+.cards {
+  min-height: 160px;
+}
+
+.cdk-drag-preview {
+  box-shadow: 0 8px 20px rgba(0, 32, 91, 0.25);
+}
+
+.cdk-drag-placeholder {
+  opacity: 0.3;
+}
+
+.cdk-drop-list-dragging .card:not(.cdk-drag-placeholder) {
+  transition: transform 200ms ease;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialog {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  width: min(380px, 90vw);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.dialog input {
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+button {
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: #00205b;
+  color: white;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #eef2f7;
+  color: #00205b;
+}

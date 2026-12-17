@@ -1,0 +1,69 @@
+<main class="page">
+  <header>
+    <h1>Final Assembly Line</h1>
+    <a href="/work-orders">Work orders list</a>
+  </header>
+
+  @if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+<div class="line" cdkDropListGroup>
+  @for (station of stations; track station; let last = $last) {
+    <section class="station">
+      <h2>{{ station }}</h2>
+      <div class="cards" cdkDropList
+           [cdkDropListData]="byStation().get(station) ?? []"
+           (cdkDropListDropped)="onDrop($event, station)">
+        @for (order of byStation().get(station); track order.id) {
+          <article class="card" [class.blocked]="order.status === 'BLOCKED'"
+                   cdkDrag [cdkDragData]="order" (click)="open(order)">
+            <strong>{{ order.serialNumber }}</strong>
+            <span>{{ order.model }}</span>
+            <span class="status">{{ order.status }}</span>
+          </article>
+        } @empty {
+          <p class="empty">Empty</p>
+        }
+      </div>
+    </section>
+    @if (!last) {
+      <div class="arrow">→</div>
+    }
+  }
+  <div class="arrow">→</div>
+  <section class="station completed">
+    <h2>COMPLETED</h2>
+    <div class="cards" cdkDropList
+         [cdkDropListData]="byStation().get('COMPLETED') ?? []"
+         (cdkDropListDropped)="onDrop($event, 'COMPLETED')">
+      @for (order of byStation().get('COMPLETED'); track order.id) {
+        <article class="card done" (click)="open(order)">
+          <strong>{{ order.serialNumber }}</strong>
+          <span>{{ order.model }}</span>
+          <span class="status">COMPLETED</span>
+        </article>
+      } @empty {
+        <p class="empty">None yet</p>
+      }
+    </div>
+  </section>
+</div>
+
+@if (pendingOrder(); as order) {
+  <div class="overlay">
+    <form class="dialog" (ngSubmit)="confirmAdvance()">
+      <h2>Complete station {{ order.station }}</h2>
+      <p>{{ order.serialNumber }} · {{ order.model }}</p>
+      <input name="partSerialNumber" [(ngModel)]="partSerialNumber"
+             placeholder="Part serial number" required />
+      <input name="partType" [(ngModel)]="partType"
+             placeholder="Part type" required />
+      <div class="actions">
+        <button type="button" class="secondary" (click)="cancelAdvance()">Cancel</button>
+        <button type="submit">Install part and advance</button>
+      </div>
+    </form>
+  </div>
+}
+</main>
