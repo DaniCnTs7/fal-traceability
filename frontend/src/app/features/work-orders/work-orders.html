@@ -1,0 +1,46 @@
+<main class="page">
+  <header>
+    <h1>Work Orders</h1>
+    <div class="user">
+      <span>{{ username() }} ({{ role() }})</span>
+      <button type="button" (click)="logout()">Sign out</button>
+    </div>
+  </header>
+
+  <form class="create" (ngSubmit)="create()">
+    <input name="serialNumber" [(ngModel)]="newSerialNumber"
+           placeholder="Serial number, e.g. H145-1002" required />
+    <input name="model" [(ngModel)]="newModel"
+           placeholder="Model, e.g. H145" required />
+    <button type="submit">Create work order</button>
+  </form>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <table>
+    <thead>
+      <tr>
+        <th>Serial number</th>
+        <th>Model</th>
+        <th>Status</th>
+        <th>Station</th>
+        <th>Created</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (order of workOrders(); track order.id) {
+        <tr [class.blocked]="order.status === 'BLOCKED'" (click)="open(order)" >
+          <td>{{order.serialNumber}}</td>
+          <td>{{ order.model }}</td>
+          <td><span class="badge" [class]="order.status.toLowerCase()">{{ order.status }}</span></td>
+          <td>{{ order.station }}</td>
+          <td>{{ order.createdAt.slice(0, 10) }}</td>
+        </tr>
+      } @empty {
+        <tr><td colspan="5">No work orders yet</td></tr>
+      }
+    </tbody>
+  </table>
+</main>

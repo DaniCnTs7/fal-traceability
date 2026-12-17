@@ -1,0 +1,79 @@
+<main class="page">
+  <a routerLink="/work-orders">← Back to work orders</a>
+
+  @if (order(); as o) {
+    <header>
+      <h1>{{ o.serialNumber }}</h1>
+      <span class="badge" [class]="o.status.toLowerCase()">{{ o.status }}</span>
+    </header>
+    <p>Model {{ o.model }} · Station {{ o.station }} · Created {{ o.createdAt | date:'short' }}</p>
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    @if (o.status !== 'COMPLETED') {
+      <section>
+        <h2>Complete station {{ o.station }}</h2>
+        <form class="row" (ngSubmit)="advance()">
+          <input name="partSerialNumber" [(ngModel)]="partSerialNumber"
+                 placeholder="Part serial number" required />
+          <input name="partType" [(ngModel)]="partType"
+                 placeholder="Part type" required />
+          <button type="submit">Install part and advance</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Report non-conformity</h2>
+        <form class="row" (ngSubmit)="openNonConformity()">
+          <input name="ncDescription" [(ngModel)]="ncDescription"
+                 placeholder="Description" required />
+          <select name="ncSeverity" [(ngModel)]="ncSeverity">
+            <option value="MINOR">MINOR</option>
+            <option value="MAJOR">MAJOR</option>
+            <option value="CRITICAL">CRITICAL</option>
+          </select>
+          <button type="submit">Open</button>
+        </form>
+      </section>
+    }
+
+    <section>
+      <h2>Non-conformities</h2>
+      @for (nc of nonConformities(); track nc.id) {
+        <div class="nc" [class.open]="nc.status === 'OPEN'">
+          <strong>{{ nc.severity }}</strong> {{ nc.description }}
+          <span>({{ nc.status }}, reported by {{ nc.reportedBy }} at {{ nc.station }})</span>
+          @if (nc.status === 'OPEN' && role() === 'QUALITY') {
+            <button (click)="resolve(nc)">Resolve</button>
+          }
+        </div>
+      } @empty {
+        <p>None</p>
+      }
+    </section>
+
+    <section>
+      <h2>Installed parts</h2>
+      @for (part of parts(); track part.id) {
+        <div>{{ part.serialNumber }} ({{ part.partType }}) at {{ part.installedAtStation }}</div>
+      } @empty {
+        <p>None yet</p>
+      }
+    </section>
+
+    <section>
+      <h2>Traceability timeline</h2>
+      <ol class="timeline">
+        @for (event of events(); track event.id) {
+          <li>
+            <strong>{{ event.eventType }}</strong>
+            {{ event.details }}
+            <span>— {{ event.username }}, {{ event.occurredAt | date:'short' }}</span>
+          </li>
+        }
+      </ol>
+    </section>
+  }
+</main>
