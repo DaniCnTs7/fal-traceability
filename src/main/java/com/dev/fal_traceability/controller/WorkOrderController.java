@@ -3,6 +3,7 @@ package com.dev.fal_traceability.controller;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import com.dev.fal_traceability.domain.WorkOrder;
@@ -28,22 +29,23 @@ public class WorkOrderController {
 
   @PostMapping
   @ResponseStatus(HttpStatus.CREATED)
-  public WorkOrderResponse create(@Valid @RequestBody CreateWorkOrderRequest request) {
-    WorkOrder workOrder = workOrderService.create(request, "operator 1");
+  public WorkOrderResponse create(@Valid @RequestBody CreateWorkOrderRequest request, Authentication auth) {
+    WorkOrder workOrder = workOrderService.create(request, auth.getName());
     return WorkOrderResponse.from(workOrder);
   }
 
   @PostMapping("/{id}/advance")
-  public WorkOrderResponse advance(@PathVariable Long id, @Valid @RequestBody AdvanceStationRequest request) {
-    WorkOrder workOrder = workOrderService.advance(id, request, "operator 1");
+  public WorkOrderResponse advance(@PathVariable Long id, @Valid @RequestBody AdvanceStationRequest request,
+      Authentication auth) {
+    WorkOrder workOrder = workOrderService.advance(id, request, auth.getName());
     return WorkOrderResponse.from(workOrder);
   }
 
   @PostMapping("/{id}/non-conformities")
   @ResponseStatus(HttpStatus.CREATED)
   public NonConformityResponse openNonConformity(@PathVariable Long id,
-      @Valid @RequestBody CreateNonConformityRequest request) {
-    return NonConformityResponse.from(workOrderService.openNonConformity(id, request, "operator 1"));
+      @Valid @RequestBody CreateNonConformityRequest request, Authentication auth) {
+    return NonConformityResponse.from(workOrderService.openNonConformity(id, request, auth.getName()));
   }
 
   @GetMapping
@@ -80,8 +82,8 @@ public class WorkOrderController {
   }
 
   @PatchMapping("/non-conformities/{nonConformityId}/resolve")
-  public NonConformityResponse resolveNonConformity(@PathVariable Long nonConformityId) {
-    return NonConformityResponse.from(workOrderService.resolveNonConformity(nonConformityId, "quality 1"));
+  public NonConformityResponse resolveNonConformity(@PathVariable Long nonConformityId, Authentication auth) {
+    return NonConformityResponse.from(workOrderService.resolveNonConformity(nonConformityId, auth.getName()));
   }
 
 }

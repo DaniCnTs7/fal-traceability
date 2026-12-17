@@ -3,3 +3,5 @@ databaseChangeLog:
       file: db/changelog/changes/001-create-work-order-table.yaml
   - include:
       file: db/changelog/changes/002-create-part-nonconformity-event.yaml
+  - include:
+      file: db/changelog/changes/003-create-user-table.yaml
